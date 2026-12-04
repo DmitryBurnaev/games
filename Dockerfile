@@ -1,5 +1,5 @@
 # copy source code
-FROM alpine:3.22 AS code-layer
+FROM alpine:3.25 AS code-layer
 WORKDIR /usr/src
 
 COPY src ./src
@@ -9,7 +9,7 @@ COPY etc/docker-entrypoint .
 FROM python:3.14-alpine AS requirements-layer
 WORKDIR /usr/src
 ARG DEV_DEPS="false"
-ARG UV_VERSION=0.9.13
+ARG UV_VERSION=0.13.13
 
 COPY pyproject.toml .
 COPY uv.lock .
@@ -28,7 +28,7 @@ WORKDIR /app
 
 COPY --from=requirements-layer /usr/src/requirements.txt .
 
-RUN apk upgrade --no-cache zlib libcrypto3 libssl3 && \
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client zlib libcrypto3 libssl3 && \
     apk add --no-cache curl && \
     pip install --upgrade pip==${PIP_VERSION} && \
     pip install --timeout "${PIP_DEFAULT_TIMEOUT}" --no-cache-dir --require-hashes -r requirements.txt
