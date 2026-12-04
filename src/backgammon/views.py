@@ -371,10 +371,8 @@ def can_view_game(game: Game, user: Any) -> bool:
 
 def assign_party_number(game: Game, pending_opponent_id: int | None = None) -> None:
     """Assign the next number in this pair of players' game sequence."""
-    player_ids = [game.white_player_id, game.black_player_id]
-    if pending_opponent_id is not None:
-        player_ids.append(pending_opponent_id)
-    player_ids = [player_id for player_id in player_ids if player_id is not None]
+    candidate_ids = (game.white_player_id, game.black_player_id, pending_opponent_id)
+    player_ids = [player_id for player_id in candidate_ids if player_id is not None]
     if len(player_ids) != 2 or len(set(player_ids)) != 2:
         raise GameError("Нельзя назначить номер партии без двух игроков.")
     player_ids.sort()

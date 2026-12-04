@@ -55,4 +55,4 @@ services:
 
   redis:
     container_name: games-redis
-    image: redis:7-alpine
+    image: redis:8.12-alpine
