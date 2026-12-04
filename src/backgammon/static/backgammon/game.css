@@ -1,5 +1,34 @@
+html {
+    touch-action: manipulation;
+}
+
 body {
     background: #f5f2eb;
+}
+
+.site-status-strip {
+    display: none;
+}
+
+@media (display-mode: standalone) {
+    .site-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+    }
+
+    @supports (-webkit-touch-callout: none) {
+        /* Give WebKit a solid, viewport-fixed color to sample at the top edge. */
+        .site-status-strip {
+            display: block;
+            position: fixed;
+            inset: 0 0 auto;
+            height: 12px;
+            z-index: 1021;
+            background-color: var(--bs-tertiary-bg);
+            pointer-events: none;
+        }
+    }
 }
 
 #game-app {
