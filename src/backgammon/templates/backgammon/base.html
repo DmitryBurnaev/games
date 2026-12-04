@@ -12,10 +12,11 @@
     <meta name="apple-mobile-web-app-title" content="Games">
     <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
     <link href="{% static 'backgammon/bootstrap.min.css' %}?v=5.3.9" rel="stylesheet">
-    <link href="{% static 'backgammon/game.css' %}?v=57" rel="stylesheet">
+    <link href="{% static 'backgammon/game.css' %}?v=60" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="site-status-strip" aria-hidden="true"></div>
+    <nav class="site-navbar navbar navbar-expand-lg bg-body-tertiary border-bottom">
         <div class="container">
             <div class="d-flex align-items-baseline gap-2">
                 <a class="navbar-brand fw-semibold me-0" href="{% url 'backgammon:game_list' %}">Длинные нарды</a>
