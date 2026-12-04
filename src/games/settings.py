@@ -203,7 +203,8 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = PROJECT_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "assets"]
-WHITENOISE_ROOT = BASE_DIR / "favicon"
+# Keep the original root URLs available to already-installed web apps.
+WHITENOISE_ROOT = STATIC_ROOT / "favicon"
 WHITENOISE_MIMETYPES = {".webmanifest": "application/manifest+json"}
 STORAGES = {
     "default": {
