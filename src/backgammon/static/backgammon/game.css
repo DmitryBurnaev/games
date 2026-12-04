@@ -772,6 +772,7 @@ body {
         0 0 0 2px rgba(25, 135, 84, .18);
 }
 
+/*noinspection CssUnresolvedCustomProperty*/
 @keyframes checker-move-arc {
     0%,
     100% {
