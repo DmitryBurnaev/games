@@ -1,6 +1,7 @@
 {% extends 'backgammon/base.html' %}
 
 {% block title %}Игры · Длинные нарды{% endblock %}
+{% block main_class %}lobby-page{% endblock %}
 
 {% block content %}
 <h1 class="visually-hidden">Игры</h1>
@@ -77,7 +78,7 @@
                 <div class="list-group list-group-flush">
                     {% for game in open_games %}
                         <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start gap-3" href="{% url 'backgammon:game_detail' game.pk %}">
-                            <span class="d-flex flex-column gap-1">
+                            <span class="lobby-game-summary d-flex flex-column gap-1">
                                 <span>{% if game.party_number %}#{{ game.party_number }}{% else %}ID: {{ game.pk }}{% endif %} · {{ game.waiting_player_label }}</span>
                                 <span class="text-secondary small">
                                     {{ game.started_at_label }} · ⌛ {{ game.duration_label }} · 🎲 {{ game.checker_count }} фишек
@@ -96,10 +97,10 @@
     <div class="col-lg-7">
         <section aria-labelledby="my-games-title">
             <h2 class="visually-hidden" id="my-games-title">Мои игры</h2>
-            <div class="list-group">
+            <div class="lobby-recent-games list-group">
                 {% for game in my_games %}
                     <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start gap-3" href="{% url 'backgammon:game_detail' game.pk %}">
-                        <span class="d-flex flex-column gap-1">
+                        <span class="lobby-game-summary d-flex flex-column gap-1">
                             <span>{% if game.party_number %}#{{ game.party_number }}{% else %}ID: {{ game.pk }}{% endif %} · {{ game.white_player_label }} ⇆ {{ game.black_player_label }}{% if game.victory_type == "mars" %} 🌚{% endif %}</span>
                             <span class="text-secondary small">
                                 {{ game.started_at_label }} · ⌛ {{ game.duration_label }} · 🎲 {{ game.checker_count }} фишек
