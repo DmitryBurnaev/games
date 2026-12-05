@@ -12,19 +12,19 @@
     <meta name="apple-mobile-web-app-title" content="Games">
     <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
     <link href="{% static 'backgammon/bootstrap.min.css' %}?v=5.3.9" rel="stylesheet">
-    <link href="{% static 'backgammon/game.css' %}?v=60" rel="stylesheet">
+    <link href="{% static 'backgammon/game.css' %}?v=63" rel="stylesheet">
 </head>
 <body>
     <div class="site-status-strip" aria-hidden="true"></div>
     <nav class="site-navbar navbar navbar-expand-lg bg-body-tertiary border-bottom">
-        <div class="container">
+        <div class="container-fluid site-container">
             <div class="d-flex align-items-baseline gap-2">
                 <a class="navbar-brand fw-semibold me-0" href="{% url 'backgammon:game_list' %}">Длинные нарды</a>
                 {% if app_version %}
                     <span class="navbar-text text-secondary small">Версия {{ app_version }}</span>
                 {% endif %}
             </div>
-            <div class="ms-auto d-flex align-items-center gap-3">
+            <div class="site-account ms-auto d-flex align-items-center gap-3">
                 {% if user.is_authenticated %}
                     <span class="text-secondary small">{{ user.get_full_name|default:user.username }}</span>
                     <form method="post" action="{% url 'logout' %}">
@@ -38,7 +38,7 @@
         </div>
     </nav>
 
-    <main class="container py-4">
+    <main class="container-fluid site-container {% block main_class %}py-4{% endblock %}">
         {% for message in messages %}
             <div class="alert alert-{{ message.tags|default:'info' }} mb-3">{{ message }}</div>
         {% endfor %}

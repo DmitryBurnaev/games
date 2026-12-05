@@ -6,6 +6,16 @@ body {
     background: #f5f2eb;
 }
 
+.site-container {
+    max-width: 82.5rem;
+    padding-inline: clamp(.75rem, 3.5vw, 2.5rem);
+}
+
+.site-account {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .site-status-strip {
     display: none;
 }
@@ -18,16 +28,52 @@ body {
     }
 
     @supports (-webkit-touch-callout: none) {
+        body {
+            --site-status-strip-height: 12px;
+        }
+
         /* Give WebKit a solid, viewport-fixed color to sample at the top edge. */
         .site-status-strip {
             display: block;
             position: fixed;
             inset: 0 0 auto;
-            height: 12px;
+            height: var(--site-status-strip-height);
             z-index: 1021;
             background-color: var(--bs-tertiary-bg);
             pointer-events: none;
         }
+    }
+}
+
+.game-page,
+.lobby-page {
+    padding-block: 1.5rem;
+}
+
+@media (min-width: 992px) and (max-height: 850px) {
+    body:has(> main:is(.game-page, .lobby-page)) .site-navbar {
+        --bs-navbar-padding-y: .375rem;
+    }
+
+    body:has(> main:is(.game-page, .lobby-page)) .site-navbar :is(.navbar-brand, .navbar-text) {
+        padding-block: 0;
+    }
+
+    @media (display-mode: standalone) {
+        @supports (-webkit-touch-callout: none) {
+            body:has(> main:is(.game-page, .lobby-page)) .site-navbar {
+                padding-block-start: var(--site-status-strip-height);
+            }
+
+            .lobby-recent-games {
+                --bs-list-group-item-padding-y: .4375rem;
+            }
+        }
+    }
+
+    .game-page,
+    .lobby-page {
+        padding-block: .5rem;
     }
 }
 
@@ -60,7 +106,7 @@ body {
 
 .game-shell {
     display: grid;
-    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    grid-template-columns: clamp(17rem, 34%, 25rem) minmax(0, 1fr);
     gap: 1.25rem;
     align-items: stretch;
 }
@@ -71,6 +117,7 @@ body {
     border-radius: 8px;
     padding: 1rem;
     position: relative;
+    overflow-wrap: anywhere;
     transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
@@ -454,7 +501,7 @@ body {
 
 .finished-stats-panel dl {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
+    grid-template-columns: min(10.5rem, 45%) minmax(0, 1fr);
     gap: .4rem .75rem;
     margin: 0;
 }
@@ -466,17 +513,18 @@ body {
 
 .finished-stats-panel dd {
     margin: 0;
-    white-space: nowrap;
 }
 
 .board-wrap {
     min-width: 0;
+    padding-inline-end: 2.8rem;
     position: relative;
 }
 
 .board {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr 1fr;
     gap: 0;
     min-height: 720px;
@@ -534,7 +582,7 @@ body {
     position: relative;
     z-index: 3;
     display: grid;
-    grid-template-columns: repeat(12, minmax(42px, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: .38rem;
     padding-inline: .12rem;
 }
@@ -545,6 +593,7 @@ body {
     top: 50%;
     z-index: 12;
     min-width: min(520px, 82%);
+    max-width: calc(100% - 1rem);
     padding: 1rem 1.4rem;
     transform: translate(-50%, -50%);
     border: 2px solid rgba(255, 228, 92, .94);
@@ -554,6 +603,7 @@ body {
         #4f311b;
     color: #fff8df;
     text-align: center;
+    overflow-wrap: anywhere;
     box-shadow:
         inset 0 0 0 1px rgba(255, 247, 214, .18),
         0 18px 38px rgba(29, 18, 9, .46),
@@ -824,7 +874,7 @@ body {
 
 .off-board {
     position: absolute;
-    right: -2.8rem;
+    inset-inline-end: 0;
     top: 16px;
     z-index: 1040;
     display: flex;
@@ -867,7 +917,7 @@ body {
 
 @media (max-width: 900px) {
     .game-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .game-side {
@@ -883,7 +933,6 @@ body {
     }
 
     .board-row {
-        grid-template-columns: repeat(12, minmax(24px, 1fr));
         gap: .2rem;
     }
 
@@ -933,15 +982,15 @@ body {
     }
 
     .off-board {
-        right: .75rem;
         top: .75rem;
-        bottom: auto;
-    }
-
-    .off-board-checker {
-        width: 36px;
     }
 }
+
+.lobby-game-summary {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 .lobby-statistics-overview .card-body {
     padding-block: 0.8125rem;
 }
@@ -1033,6 +1082,18 @@ body {
 }
 
 @media (max-width: 575.98px) {
+    .board-wrap {
+        padding-inline-end: 0;
+    }
+
+    .off-board {
+        position: static;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: .3rem;
+        margin-bottom: .5rem;
+    }
+
     .lobby-month-chart {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         row-gap: 0.75rem;

@@ -1,6 +1,8 @@
 {% extends 'backgammon/base.html' %}
 {% load static %}
 
+{% block main_class %}game-page{% endblock %}
+
 {% block title %}Игра #{{ game.party_number|default:"—" }} · Длинные нарды{% endblock %}
 
 {% block content %}
