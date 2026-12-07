@@ -856,6 +856,22 @@ class GameRulesTests(TestCase):
             has_rolled=True,
         )
 
+    def test_borne_off_visibility_tracks_both_home_boards(self) -> None:
+        game = self.active_game()
+        for color, outside, home in [("white", 0, 18), ("black", 12, 6)]:
+            with self.subTest(color=color):
+                game.board = [None] * 24
+                game.board[0] = {"color": "white", "count": 15}
+                game.board[12] = {"color": "black", "count": 15}
+                self.assertFalse(serialize_game(game, self.white)["show_borne_off"])
+                game.board[outside] = None
+                game.board[home] = {"color": color, "count": 15}
+                for viewer in (self.white, self.black):
+                    self.assertTrue(serialize_game(game, viewer)["show_borne_off"])
+                game.board[home] = None
+                game.board[outside] = {"color": color, "count": 15}
+                self.assertFalse(serialize_game(game, self.black)["show_borne_off"])
+
     def test_game_admin_form_accepts_empty_dice_lists(self) -> None:
         """Admin-style game forms allow the empty-list state before/after a roll."""
         game = Game.objects.create(white_player=self.white)

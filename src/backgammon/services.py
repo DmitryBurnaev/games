@@ -1253,6 +1253,10 @@ def common_game_projection(context: GameProjectionContext) -> dict[str, Any]:
         "doubles_only": game.doubles_only,
         "board": game.board,
         "borne_off": game.borne_off,
+        "show_borne_off": any(
+            all_checkers_in_home(game.board, game.borne_off, color, game.checker_count)
+            for color in Game.Color
+        ),
         "dice": game.dice,
         "remaining_moves": game.remaining_moves,
         "has_rolled": game.has_rolled,

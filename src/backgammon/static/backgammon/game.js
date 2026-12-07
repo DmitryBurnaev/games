@@ -1476,6 +1476,7 @@
         remainingRow.textContent = remainingLabels.length ? `Осталось: ${remainingLabels.join(', ')}` : '';
         whiteOff.textContent = game.borne_off.white || 0;
         blackOff.textContent = game.borne_off.black || 0;
+        document.getElementById('off-board').hidden = !game.show_borne_off;
         controlPanel.classList.toggle('d-none', game.status !== 'active');
         rollButton.disabled = !game.can_roll || diceAnimating;
         undoButton.disabled = !game.can_undo || diceAnimating;

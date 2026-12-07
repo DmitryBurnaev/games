@@ -101,11 +101,18 @@
         </aside>
 
         <section class="board-wrap">
-            <div id="off-board" class="off-board" aria-label="Выведенные шашки">
+            <div id="off-board" class="off-board" aria-label="Выведенные шашки" hidden>
                 <div id="black-off-checker" class="checker black off-board-checker" aria-label="Выведено черных"><span id="black-off">0</span></div>
                 <div id="white-off-checker" class="checker white off-board-checker" aria-label="Выведено белых"><span id="white-off">0</span></div>
             </div>
             <div id="board" class="board" aria-label="Игровая доска"></div>
+            {% if quick_notifications_enabled %}
+                <div id="quick-notification-actions" class="quick-notification-actions{% if game.status != 'active' %} d-none{% endif %}" aria-label="Быстрые уведомления">
+                    {% for notification in quick_notification_options %}
+                        <button class="btn btn-light quick-notification-button" type="button" data-notification-text="{{ notification.text }}" aria-label="{{ notification.text }}" aria-describedby="quick-notification-tooltip-{{ forloop.counter }}">{{ notification.emoji }}<span id="quick-notification-tooltip-{{ forloop.counter }}" class="quick-notification-tooltip" role="tooltip">{{ notification.text }}</span></button>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </section>
     </div>
 
@@ -121,23 +128,9 @@
         </div>
     {% endif %}
 
-    {% if quick_notifications_enabled %}
-        <div id="quick-notification-actions" class="quick-notification-actions{% if game.status != 'active' %} d-none{% endif %}" aria-label="Быстрые уведомления">
-            {% for notification in quick_notification_options %}
-                <button
-                    class="btn btn-light quick-notification-button"
-                    type="button"
-                    data-notification-text="{{ notification.text }}"
-                    aria-label="{{ notification.text }}"
-                    aria-describedby="quick-notification-tooltip-{{ forloop.counter }}"
-                >{{ notification.emoji }}<span id="quick-notification-tooltip-{{ forloop.counter }}" class="quick-notification-tooltip" role="tooltip">{{ notification.text }}</span></button>
-            {% endfor %}
-        </div>
-    {% endif %}
-
     <div id="quick-notification-toast" class="quick-notification-toast" role="status" aria-live="polite"></div>
 
 </div>
 
-<script src="{% static 'backgammon/game.js' %}?v=75"></script>
+<script src="{% static 'backgammon/game.js' %}?v=76"></script>
 {% endblock %}
