@@ -1,11 +1,10 @@
 package trivy
 
-# Only these inspected Python base-image layers (linux/amd64 and linux/arm64)
-# contain the pip SBOM that reports setuptools 70.3.0. Reassess after a base
-# image update; a different layer must not inherit these exceptions.
+# Python 3.14-alpine index sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193.
+# This inspected linux/amd64 layer contains pip's SBOM reporting setuptools
+# 70.3.0. Reassess after any base image update.
 inspected_layers := {
-    "sha256:777bfdd276b1339ba90876c7b9bb0f4c04cdd38049a494d1250afef3ae17c392",
-    "sha256:e27bc4d9e2fd237f93910c7082a1e5117a8afc3f7ee41b624917c232af9c28c1",
+    "sha256:9b413cd7c7ac04a4dcf27f12fb02aaccc44a7af97bcc2439fc3bb14350b01130",
 }
 
 # pip vendors only pkg_resources from setuptools, not the affected

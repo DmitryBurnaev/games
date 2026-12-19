@@ -267,10 +267,15 @@ Workflows:
 - `codeql.yaml`: runs CodeQL Python analysis on `main` and weekly.
 
 The image scan applies `.github/scan/trivy-ignore.rego` to three findings for
-the `setuptools 70.3.0` component in the inspected Python base-image SBOM. Pip
-vendors only `pkg_resources`, not the vulnerable code. The exceptions are
-restricted to the inspected amd64 and arm64 base layers; review them whenever
-the base image changes. The filesystem scan does not use this policy.
+the `setuptools 70.3.0` component in the inspected Python base-image SBOM. The
+pinned image's pip installation and bundled ensurepip wheel contain only the
+vendored `pkg_resources` portion of setuptools, not the affected package-index,
+sdist-builder, or Windows wheel-installation code. The exceptions are limited
+to the inspected amd64 base layer; review its contents and update
+the policy whenever the pinned image changes. The filesystem scan does not use
+this policy. The advisories are [CVE-2025-47273](https://nvd.nist.gov/vuln/detail/CVE-2025-47273),
+[CVE-2026-59890](https://nvd.nist.gov/vuln/detail/CVE-2026-59890), and
+[GHSA-xmj3-9gf7-h52w](https://github.com/advisories/GHSA-xmj3-9gf7-h52w).
 
 The Trivy filesystem scan includes development dependencies from `uv.lock` and
 checks supported infrastructure configuration; it is not a general Python or
